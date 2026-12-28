@@ -38,6 +38,14 @@
   --shadow-photo: 5px 5px 0 rgba(42, 22, 32, 0.12);
 
   /* LED Tube Glow */
+  --neon-tube-core: #ffc2ea;
+  /* what the tubes are mounted on: blush by day, plum with the lights off */
+  --neon-board-bg: #fdeaf1;
+  --neon-board-text: #b3215a;
+  --neon-sign-bg: linear-gradient(155deg, #d6336f, #b3215a);
+  --neon-frame-glow:
+    0 0 0 2px #ff4fd0, 0 0 12px 2px rgba(255, 79, 208, 0.85),
+    0 0 28px rgba(214, 51, 160, 0.5), inset 0 0 8px rgba(255, 79, 208, 0.7);
   --neon-tube-glow:
     0 0 10px rgba(255, 64, 150, 0.75), 0 0 22px rgba(214, 51, 111, 0.45),
     0 0 38px rgba(214, 51, 111, 0.22);
@@ -69,6 +77,9 @@
 
 /* "Lights Off" Mode — the room goes dark, the neon keeps glowing */
 [data-theme="dark"] {
+  --neon-board-bg: #221625;
+  --neon-board-text: #ffc2ea;
+  --neon-sign-bg: #221625;
   --rose-primary: #ff4fa0;
   --rose-text: #ff4fa0;
   --rose-hover: #ff77b6;
@@ -417,18 +428,43 @@ button {
   }
 }
 
-/* Header Donate CTA — a plum neon sign board, already glowing softly so it
-   never gets lost in the header; hovering flips the switch to full power
-   and the word flickers up to a bright, vivid glow, like a real sign. */
+/* Neon-framed hero photo (home and about): the photo sits on a board
+   (blush by day, plum at night) with a lit neon tube around it. */
+.hero-neon {
+  padding: clamp(12px, 1.8vw, 20px);
+  background: var(--neon-board-bg);
+  border-radius: 36px;
+}
+
+.hero-neon .hero-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 4px solid var(--neon-tube-core);
+  border-radius: 24px;
+  box-shadow: var(--neon-frame-glow);
+}
+
+.hero-neon .hero-place {
+  margin: clamp(12px, 1.6vw, 18px) 6px 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--neon-board-text);
+}
+
+/* Header Donate CTA — a neon tube bent into a pill on a plum board, lit at rest
+   so it never gets lost in the header; hovering turns it to full power. */
 .btn-header-donate {
-  background: linear-gradient(155deg, var(--rose-hover), var(--bg-dark-accent) 85%);
-  border: 2px solid rgba(255, 170, 215, 0.65);
+  background: var(--neon-sign-bg);
+  border: 3px solid var(--neon-tube-core);
   border-radius: 999px;
-  padding: 9px 26px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 0 8px rgba(255, 79, 160, 0.35),
-    0 0 18px rgba(255, 79, 160, 0.2);
+  padding: 9px 30px;
+  box-shadow: var(--neon-frame-glow);
   transition:
     border-color var(--trans-smooth),
     box-shadow var(--trans-smooth),
@@ -438,7 +474,8 @@ button {
 .btn-header-donate span {
   color: rgba(255, 225, 240, 0.92);
   font-weight: 800;
-  letter-spacing: 0.4px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
   text-shadow:
     0 0 6px rgba(255, 159, 208, 0.7),
     0 0 14px rgba(255, 79, 160, 0.4);
@@ -449,11 +486,7 @@ button {
 
 .btn-header-donate:hover {
   transform: translateY(-1px);
-  border-color: #ff5aa8;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 0 10px rgba(255, 79, 160, 0.5),
-    0 0 26px rgba(255, 79, 160, 0.3);
+  border-color: #ffffff;
   animation: header-donate-border-breathe 2.4s ease-in-out 0.45s infinite;
 }
 
@@ -474,19 +507,25 @@ button {
   transform: translateY(0);
 }
 
+@media (max-width: 480px) {
+  .btn-header-donate {
+    padding: 7px 16px;
+  }
+
+  .btn-header-donate span {
+    letter-spacing: 0.8px;
+  }
+}
+
 @keyframes header-donate-border-breathe {
   0%,
   100% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 0 10px rgba(255, 79, 160, 0.5),
-      0 0 26px rgba(255, 79, 160, 0.3);
+    box-shadow: var(--neon-frame-glow);
   }
   50% {
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 0 16px rgba(255, 79, 160, 0.7),
-      0 0 40px rgba(255, 79, 160, 0.5);
+      var(--neon-frame-glow),
+      0 0 40px rgba(255, 79, 160, 0.6);
   }
 }
 

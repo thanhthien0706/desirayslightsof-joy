@@ -212,6 +212,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ==========================================
   // 11. LIGHT GALLERY CARDS now link straight to each child's own page
-  // (see child.html / child.js) instead of opening a lightbox.
+  // (html/light/<slug>.html) instead of opening a lightbox.
   // ==========================================
 });
+
+/**
+ * LOCAL PREVIEW LINKS
+ * Markup uses the live clean URLs (/about, /light/lily). Vercel serves those
+ * (see vercel.json), a plain local server does not, so on a local address only
+ * they are turned into .html links. Nothing changes on the deployed site.
+ */
+(function () {
+  const isLocal =
+    window.location.protocol === "file:" ||
+    /^(localhost|127\.|0\.0\.0\.0|\[::1?\]|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(window.location.hostname);
+  if (!isLocal) return;
+
+  // "" for root pages, "../" for pages in light/: taken from how this script was included.
+  const root = document.currentScript.getAttribute("src").replace(/assets\/js\/script\.js.*$/, "");
+
+  function toLocal(href) {
+    const [, path, query = "", hash = ""] = href.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);
+    const light = path.match(/^\/light\/([^/]+)$/);
+    if (light) return `${root}light/${light[1]}.html${query}${hash}`;
+    if (path === "/") return `${root}index.html${query}${hash}`;
+    const page = path.match(/^\/(about|contact|donate|what_we_do)$/);
+    return page ? `${root}${page[1]}.html${query}${hash}` : href;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll('a[href^="/"]').forEach((a) => {
+      a.setAttribute("href", toLocal(a.getAttribute("href")));
+    });
+  });
+})();

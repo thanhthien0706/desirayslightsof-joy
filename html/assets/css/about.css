@@ -106,7 +106,7 @@
 }
 
 .ab-portrait figcaption {
-  margin-top: 14px;
+  margin-top: 22px;
   font-size: 0.92rem;
   line-height: 1.6;
   color: var(--text-muted);
@@ -116,14 +116,6 @@
   display: block;
   margin-bottom: 2px;
   color: var(--text-headline);
-}
-
-.ab-badge {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--rose-text);
 }
 
 .ab-facts {
@@ -380,4 +372,9 @@
   .ab-facts {
     grid-template-columns: 1fr;
   }
+}
+
+/* narrower column than the home hero: keep the place name on one line */
+.ab-portrait .hero-place {
+  letter-spacing: 0.08em;
 }
