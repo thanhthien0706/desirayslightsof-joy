@@ -217,6 +217,42 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /**
+ * NO #FRAGMENTS IN THE ADDRESS BAR
+ * In-page links scroll to their section without adding #name to the URL. A link
+ * arriving from another page (/what_we_do#gallery) still lands on its section,
+ * then the fragment is removed.
+ */
+(function () {
+  const targetOf = (hash) => hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+
+  // Keyboard and screen reader users move with the view, as a native jump would
+  function goTo(el) {
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+    el.scrollIntoView();
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest("a[href]");
+    if (!a || a.target === "_blank") return;
+    const url = new URL(a.href, window.location.href);
+    if (url.origin !== window.location.origin || url.pathname !== window.location.pathname) return;
+    const el = targetOf(url.hash);
+    if (!el) return;
+    e.preventDefault();
+    goTo(el);
+  });
+
+  window.addEventListener("load", () => {
+    const el = targetOf(window.location.hash);
+    if (!el) return;
+    goTo(el);
+    window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+  });
+})();
+
+/**
  * LOCAL PREVIEW LINKS
  * Markup uses the live clean URLs (/about, /light/lily). Vercel serves those
  * (see vercel.json), a plain local server does not, so on a local address only
