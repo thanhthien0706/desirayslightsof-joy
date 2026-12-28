@@ -352,8 +352,12 @@
   }
 
   .cd-grid span {
-    font-size: 1.35rem;
-    padding: 36px 12px 10px;
+    font-size: 1.15rem;
+    padding: 24px 10px 8px;
+  }
+
+  .cd-grid img {
+    aspect-ratio: 16 / 9;
   }
 }
 

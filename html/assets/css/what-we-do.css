@@ -249,10 +249,20 @@
 }
 
 /* ---------- Responsive ---------- */
-/* Tablet: same rhythm, shorter rows */
+/* Tablet and phone: two across, the odd last tile runs the full width.
+   Neon signs are wide, so tiles follow the photo's shape and names are not cut off. */
 @media (max-width: 1000px) {
   .light-grid {
-    --row: clamp(150px, 24vw, 230px);
+    grid-auto-rows: auto;
+  }
+
+  .light-grid a:nth-child(n) {
+    grid-column: span 6;
+    aspect-ratio: 16 / 9;
+  }
+
+  .light-grid a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .light-grid a:nth-child(5n + 1) span,
@@ -262,23 +272,11 @@
   }
 }
 
-/* Phone: two across, the odd last tile runs the full width */
+/* Phone: smaller names so they do not cover the sign */
 @media (max-width: 720px) {
-  .light-grid {
-    --row: clamp(120px, 34vw, 190px);
-  }
-
-  .light-grid a:nth-child(n) {
-    grid-column: span 6;
-  }
-
-  .light-grid a:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
   .light-grid span,
   .light-grid a:nth-child(n) span {
-    font-size: 1.4rem;
-    padding: 36px 12px 10px;
+    font-size: 1.15rem;
+    padding: 24px 10px 8px;
   }
 }

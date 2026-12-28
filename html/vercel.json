@@ -2,6 +2,21 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/light", "destination": "/what_we_do", "permanent": false }
+    {
+      "source": "/light",
+      "destination": "/what_we_do",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
   ]
 }

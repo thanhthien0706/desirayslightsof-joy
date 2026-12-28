@@ -517,6 +517,37 @@ button {
   }
 }
 
+/* Narrow phones: tighten the buttons so the logo is not squeezed */
+@media (max-width: 400px) {
+  .header-actions {
+    gap: 10px;
+  }
+
+  .btn-header-donate {
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header .nav-container {
+    padding-inline: 12px;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .btn-header-donate {
+    min-height: 44px;
+    padding-inline: 6px;
+  }
+
+  .btn-header-donate span {
+    font-size: 0.72rem;
+    letter-spacing: 0;
+  }
+}
+
 @keyframes header-donate-border-breathe {
   0%,
   100% {
@@ -2058,6 +2089,22 @@ button {
 
 .footer-bottom-row a {
   color: #cca8be;
+}
+
+/* Phones: the links wrap, which would strand a "\2022" at a line end. Hide the
+   separators (font-size 0 on the text between links) and space with a gap. */
+@media (max-width: 480px) {
+  .footer-bottom-row > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 24px;
+    font-size: 0;
+  }
+
+  .footer-bottom-row > div a {
+    font-size: 0.84rem;
+  }
 }
 
 /* ==========================================================================

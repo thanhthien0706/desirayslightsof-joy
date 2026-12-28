@@ -214,6 +214,65 @@ document.addEventListener("DOMContentLoaded", () => {
   // 11. LIGHT GALLERY CARDS now link straight to each child's own page
   // (html/light/<slug>.html) instead of opening a lightbox.
   // ==========================================
+
+  // ==========================================
+  // 12. MOMENTS PHOTO WALL (home page): show more + full-screen viewer.
+  // Without JavaScript all photos show and each link opens the image.
+  // ==========================================
+  const moments = document.getElementById("momentsGrid");
+  const lightbox = document.getElementById("lightbox");
+  if (moments && lightbox && lightbox.showModal) {
+    const links = [...moments.querySelectorAll("a")];
+    const view = lightbox.querySelector(".lightbox-img");
+    const count = lightbox.querySelector(".lightbox-count");
+    let current = 0;
+
+    const show = (i) => {
+      current = (i + links.length) % links.length;
+      view.src = links[current].href;
+      view.alt = links[current].querySelector("img").alt;
+      count.textContent = `${current + 1} / ${links.length}`;
+    };
+
+    moments.addEventListener("click", (e) => {
+      const link = e.target.closest("a");
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      show(links.indexOf(link));
+      lightbox.showModal();
+    });
+
+    lightbox.addEventListener("click", (e) => {
+      const step = e.target.closest("[data-step]");
+      if (step) show(current + Number(step.dataset.step));
+      // The dialog fills the screen, so a click on it (not the photo) is a backdrop click
+      else if (e.target === lightbox || e.target.closest("[data-close]")) lightbox.close();
+    });
+
+    lightbox.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    });
+
+    let startX = null;
+    lightbox.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener("touchend", (e) => {
+      const dx = startX === null ? 0 : e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+
+    const more = document.getElementById("momentsMore");
+    if (more) {
+      moments.classList.add("is-collapsed");
+      more.hidden = false;
+      more.addEventListener("click", () => {
+        moments.classList.remove("is-collapsed");
+        more.hidden = true;
+        links[12]?.focus({ preventScroll: true });
+      });
+    }
+  }
 });
 
 /**
